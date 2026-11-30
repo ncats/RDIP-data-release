@@ -1,126 +1,101 @@
-# RDIP-data-release
-This repository hosts public releases of RDIP-curated datasets that support the GARD (Genetic and Rare Diseases) program and related rare-disease informatics efforts at NCATS.
+# Rare Disease Informatics Platform (RDIP) — Data Releases
 
-Data files are published as versioned GitHub Releases to provide:
+## Overview
 
-  Stable download links
+The Rare Disease Informatics Platform (RDIP) integrates, harmonizes, and standardizes rare disease information from multiple biomedical knowledge resources to support research, data integration, and the Genetic and Rare Diseases (GARD) Information Center.
 
-  Transparent version history
+This repository provides versioned, downloadable RDIP-curated datasets to facilitate rare disease research, cross-resource interoperability, and data quality assessment.
 
-  Reproducibility and traceability
-
-***The repository itself primarily serves as a distribution point, not as a codebase for analysis.***
+**[Browse data releases](https://github.com/ncats/RDIP-data-release/releases)**
 
 ## Available Data
 
-Each release contains multiple CSV tables, including:
+RDIP data releases cover the following areas. The availability and structure of individual tables may vary by release.
 
-  GARD_record.csv
+| Data category | Description |
+| --- | --- |
+| Rare disease list | Rare disease identifiers and associated disease information. |
+| Disease labels | Disease names, alternative labels, and normalized labels. |
+| Disease mappings | Cross-resource disease identifier mappings and mapping relationships. |
+| Disease classifications | Disease classification and grouping information. |
+| Gene associations | Reported disease–gene relationships. |
+| Phenotypes | Disease-associated phenotypic features and available supporting annotations. |
+| Onset | Disease onset information. |
+| Inheritance | Disease inheritance information. |
+| Inheritance qualifiers | Additional qualifiers associated with inheritance information. |
 
-  GARD_age_of_onset.csv
+RDIP integrates information from resources including MONDO, Orphanet, OMIM, MedGen, the Human Phenotype Ontology (HPO), and HGNC. Consult each release's documentation for applicable sources, processing rules, and limitations.
 
-  GARD_Disease_Xref.csv
+## Release Types
 
-  GARD_Description.csv
+| Release series | Tag format | Intended use |
+| --- | --- | --- |
+| General Research | `general-vYYYY-MM-DD` | General rare disease research and data integration. |
+| GARD Team | `gard-vYYYY-MM-DD` | Data prepared for GARD-specific workflows. |
 
-  GARD_Functional_Consequences.csv
+Preview releases use the `-preview` suffix and are intended for data quality assessment, schema review, and feedback. Preview data may change in subsequent releases and should not be treated as finalized.
 
-  GARD_Disease_to_Gene.csv
+Both release series are publicly downloadable when published. The GARD designation indicates intended use, not restricted access.
 
-  GARD_Inheritance.csv
+## Download and Use the Data
 
-  GARD_Nomenclature.csv
+1. Visit the [Releases page](https://github.com/ncats/RDIP-data-release/releases).
+2. Select the appropriate release type and version.
+3. Expand **Assets** and download the desired CSV files and accompanying `README.md`, when available.
+4. Review the release-specific documentation before using the data.
 
-  GARD_Disease_To_Phenotype.csv
+No GitHub account or access token is required to download public release assets. The automatically generated source code archives are not the published datasets.
 
+### Access with Python
 
-## How to Download the Latest Version
+```python
+import pandas as pd
 
-GitHub always maintains a pointer to the most recent release.
+# Replace with the exact tag and asset filename of a published release.
+tag = "general-vYYYY-MM-DD"
+filename = "rare_disease_list.csv"
+url = (
+    "https://github.com/ncats/RDIP-data-release/releases/download/"
+    f"{tag}/{filename}"
+)
 
-### Option 1 — Via browser
+df = pd.read_csv(url, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+print(df.head())
+```
 
-Go to:
-https://github.com/ncats/RDIP-data-release/releases/latest
+CSV assets are distributed in UTF-8 with a byte-order mark (BOM). Reading identifiers as strings helps preserve their original formatting.
 
-Download any CSV file from the Assets section.
+## Data Documentation
 
-### Option 2 — Direct download link (recommended for pipelines)
-https://github.com/ncats/RDIP-data-release/releases/latest/download/<filename.csv>
+Each documented release includes a release-specific README describing its datasets, schema, RDIP-derived fields, and relevant interpretation rules. Always use the documentation accompanying the version you download.
 
+RDIP-derived fields may describe source provenance, mapping cardinality, shared labels, or disease–gene association cardinality. These fields support data integration and quality review, but do not independently establish clinical validity or biological causality.
 
-Example:
+## Research Use and Data Quality
 
-https://github.com/ncats/RDIP-data-release/releases/latest/download/GARD_record.csv
+Potential applications include cross-resource disease identifier harmonization, rare disease knowledge graph development, phenotype and gene association analysis, and identification of ambiguous mappings for further review.
 
+The datasets reflect available source information and RDIP processing rules at the time of release. Source coverage, evidence, and mapping relationships may differ across resources. Missing information does not necessarily indicate the absence of a biological or clinical relationship. These datasets are not intended as a substitute for clinical judgment.
 
-This link will always resolve to the newest released version of the file.
+## Versioning and Reproducibility
 
-### Option 3 — Command line
-wget https://github.com/ncats/RDIP-data-release/releases/latest/download/GARD_record.csv
+- Use the full release tag and exact asset filenames in analyses.
+- Retain the corresponding release-specific README and local copies or checksums of the data used.
+- Do not assume that schemas or processing rules remain unchanged across releases.
+- GitHub's **Latest** label is repository-wide; check the release prefix to identify the appropriate series.
 
+## Feedback and Questions
 
-or
+Feedback on data quality, mappings, annotations, and documentation is welcome. Use the repository's [Issues page](https://github.com/ncats/RDIP-data-release/issues), if enabled, or the contact information provided in the release notes.
 
-curl -L -O https://github.com/ncats/RDIP-data-release/releases/latest/download/GARD_record.csv
+When reporting an issue, include the release tag, table name, relevant identifiers or column names, and a brief description of the observed and expected behavior. Do not include sensitive or patient-identifiable information.
 
-## How to Access Previous Versions
+## Citation and Data Use
 
-All historical releases are preserved:
+When referencing these datasets, include the project name, release tag, repository URL, and access date. Follow any applicable repository license, release-specific terms, and original knowledge-resource attribution requirements. Public availability does not by itself establish unrestricted reuse rights.
 
-https://github.com/ncats/RDIP-data-release/releases
+## Related Resources
 
-Each release is tagged using the format:
-
-vYYYY-MM-DD
-
-
-Example:
-
-v2026-01-28
-
-Example: Downloading a specific version of one dataset
-
-If you want the GARD_record.csv file from release v2026-01-28:
-
-https://github.com/ncats/RDIP-data-release/releases/download/v2026-01-28/GARD_record.csv
-
-
-You can replace:
-
-The tag (v2026-01-28) with any release tag
-
-The filename (GARD_record.csv) with any dataset file in that release
-
-This allows users to:
-
-  Reproduce analyses
-
-  Compare versions
-
-  Reference specific snapshots in publications
-
-## Update Frequency
-
-Releases are generated through an automated pipeline from Palantir Foundry/NIDAP and reflect the current RDIP curated state at the time of release.
-
-## Data Usage
-
-These datasets are intended for:
-
-Research and analysis
-
-Tool development
-
-Data integration
-
-Internal and external evaluation
-
-Users are responsible for interpreting and validating the data for their specific use cases.
-
-## Contact
-
-For questions, issues, or requests:
-
-Binghan Xue
-binghan.xue@nih.gov
+- [National Center for Advancing Translational Sciences (NCATS)](https://ncats.nih.gov/)
+- [Genetic and Rare Diseases Information Center (GARD)](https://rarediseases.info.nih.gov/)
+- [RDIP Data Releases](https://github.com/ncats/RDIP-data-release/releases)
