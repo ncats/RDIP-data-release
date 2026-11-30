@@ -41,7 +41,7 @@ Both release series are publicly downloadable when published. The GARD designati
 
 1. Visit the [Releases page](https://github.com/ncats/RDIP-data-release/releases).
 2. Select the appropriate release type and version.
-3. Expand **Assets** and download the desired CSV files and accompanying `README.md`, when available.
+3. Expand **Assets** and download the desired TSV files and accompanying `README.md`, when available.
 4. Review the release-specific documentation before using the data.
 
 No GitHub account or access token is required to download public release assets. The automatically generated source code archives are not the published datasets.
@@ -53,17 +53,17 @@ import pandas as pd
 
 # Replace with the exact tag and asset filename of a published release.
 tag = "general-vYYYY-MM-DD"
-filename = "rare_disease_list.csv"
+filename = "rare_disease_list.tsv"
 url = (
     "https://github.com/ncats/RDIP-data-release/releases/download/"
     f"{tag}/{filename}"
 )
 
-df = pd.read_csv(url, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+df = pd.read_csv(url, sep="\t", encoding="utf-8-sig", dtype=str, keep_default_na=False)
 print(df.head())
 ```
 
-CSV assets are distributed in UTF-8 with a byte-order mark (BOM). Reading identifiers as strings helps preserve their original formatting.
+TSV assets preserve the original UTF-8 source bytes (with or without BOM). Reading identifiers as strings helps preserve their original formatting.
 
 ## Data Documentation
 
